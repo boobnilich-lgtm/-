@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Приоритет духовного над материальным</title>
+<style>
+:root{--bg:#faf6ee;--fg:#2a2420;--muted:#6b5f55;--accent:#b4691f;--card:#ffffff;--line:#e6dccb;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#16130f;--fg:#f1e9dc;--muted:#a89b8b;--accent:#e8a455;--card:#211d18;--line:#3a332b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#16130f;--fg:#f1e9dc;--muted:#a89b8b;--accent:#e8a455;--card:#211d18;--line:#3a332b;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.65 Georgia,"Times New Roman",serif}
+section{max-width:760px;margin:0 auto;padding:72px 22px}
+.hero{min-height:88vh;display:flex;flex-direction:column;justify-content:center}
+h1{font-size:clamp(2.2rem,7vw,3.8rem);line-height:1.1;margin:0 0 20px;font-weight:700}
+h1 em{color:var(--accent);font-style:normal}
+h2{font-size:clamp(1.5rem,4.5vw,2.2rem);line-height:1.2;margin:0 0 18px}
+p{margin:0 0 16px}
+.lead{font-size:1.25rem;color:var(--muted)}
+.tag{font:600 .8rem/1 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+.btn{display:inline-block;margin-top:14px;padding:13px 24px;border-radius:999px;background:var(--accent);color:var(--bg);text-decoration:none;font:600 1rem system-ui,sans-serif;border:0;cursor:pointer}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}
+.chip{font:1rem system-ui,sans-serif;padding:10px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}
+.chip.on{border-color:var(--accent);background:var(--accent);color:var(--bg)}
+.chip.gone{text-decoration:line-through;opacity:.4}
+.result{margin-top:16px;padding:18px 20px;border-left:4px solid var(--accent);background:var(--card);border-radius:0 12px 12px 0;min-height:1em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:16px}
+.card h3{margin:0 0 8px;font-size:1.15rem}
+.card p{margin:0;color:var(--muted);font-size:1rem}
+.big{font-size:clamp(1.4rem,4vw,1.9rem);line-height:1.35;font-style:italic;border-left:4px solid var(--accent);padding-left:20px;margin:24px 0}
+.stat{font:700 2.4rem/1 Georgia,serif;color:var(--accent)}
+.note{color:var(--muted);font:.9rem system-ui,sans-serif}
+footer{text-align:center;padding:40px 22px 60px;color:var(--muted);font:.95rem system-ui,sans-serif}
+.compass{margin:18px 0 6px}
+.needle{transform-origin:60px 60px;animation:find 4s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes find{0%{transform:rotate(520deg)}100%{transform:rotate(0)}}
+.js section.rv{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
+.js section.rv.in{opacity:1;transform:none}
+.chip{transition:transform .15s ease}.chip:active{transform:scale(.95)}
+@media (prefers-reduced-motion: reduce){.needle{animation:none}.js section.rv{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="tag">ООО «Йосыповка» · Ценность</div>
+  <h1>Приоритет <em>духовного</em> над материальным</h1>
+  <p class="lead">Это не отказ от денег и вещей. Это ответ на вопрос: что в вашей жизни — компас, а что — только корабль.</p>
+  <svg class="compass" viewBox="0 0 120 120" width="120" height="120" aria-hidden="true"><circle cx="60" cy="60" r="54" fill="none" stroke="var(--accent)" stroke-width="3"/><circle cx="60" cy="60" r="46" fill="none" stroke="var(--line)" stroke-width="1.5"/><g class="needle"><polygon points="60,14 69,60 51,60" fill="var(--accent)"/><polygon points="60,106 69,60 51,60" fill="var(--muted)"/></g><circle cx="60" cy="60" r="5" fill="var(--bg)" stroke="var(--accent)" stroke-width="2"/></svg>
+  <div><a class="btn" href="#evac">Начнём с вопроса</a></div>
+</section>
+
+<section id="evac">
+  <div class="tag">Упражнение 1</div>
+  <h2>У вас 5 минут на эвакуацию</h2>
+  <p>Что вы возьмёте? Выберите ровно 5 вещей или людей.</p>
+  <div class="chips" id="evacChips"></div>
+  <div class="note" id="evacCount">Выбрано: 0 из 5</div>
+  <div class="result" id="evacRes" hidden></div>
+</section>
+
+<section id="left">
+  <div class="tag">Упражнение 2</div>
+  <h2>Что останется?</h2>
+  <p>Перед вами 10 самых важных вещей в жизни. Нажмите на те, что можно купить, — и они исчезнут.</p>
+  <div class="chips" id="leftChips"></div>
+  <div class="result" id="leftRes"></div>
+</section>
+
+<section id="compass">
+  <div class="tag">Главная мысль</div>
+  <h2>«Приоритет» — не «отказ»</h2>
+  <p class="big">Материальное — это корабль. Духовное — компас. Корабль нужен, но без компаса он просто дорого плывёт неизвестно куда.</p>
+  <p>Деньги — топливо, а не пункт назначения. Мы не против комфорта и достатка. Мы за порядок: сначала смысл, любовь, совесть, служение — потом то, что их поддерживает.</p>
+</section>
+
+<section id="stories">
+  <div class="tag">Истории</div>
+  <h2>Те, кто уже ответил</h2>
+  <div class="card"><h3>Диоген и Александр</h3><p>Завоеватель мира спросил, чего он желает. Ответ: «Отойди, ты загораживаешь мне солнце». У человека, которому не нужно ничего покупать, нечего отнять.</p></div>
+  <div class="card"><h3>Виктор Франкл</h3><p>В нацистском лагере выживали не самые сильные, а те, у кого было «зачем». Человек, знающий смысл, выдерживает почти любое «как».</p></div>
+  <div class="card" style="display:flex;gap:18px;align-items:center;flex-wrap:wrap">
+    <!-- МЕСТО ДЛЯ ФОТО: замените <svg> ниже на <img src="yosyp.jpg" alt="Йосып" width="96" height="96" style="border-radius:50%;object-fit:cover"> -->
+    <svg width="96" height="96" viewBox="0 0 96 96" aria-hidden="true" style="flex:none"><circle cx="48" cy="48" r="46" fill="var(--line)" stroke="var(--accent)" stroke-width="3"/><circle cx="48" cy="42" r="16" fill="var(--accent)"/><path d="M18 84c4-18 18-24 30-24s26 6 30 24" fill="var(--accent)"/></svg>
+    <div style="flex:1;min-width:220px"><h3>Йосып (вымышленный пример)</h3><p>Построил дело, купил всё, о чём мечтал, и однажды понял, что делить это не с кем. Он вернулся к работе, в которую верил, и к людям, которых растерял. Доход стал меньше, а жизнь — больше. Теперь он спрашивает себя: что останется, когда вещи закончатся?</p></div>
+  </div>
+  <div class="card"><h3>Ваша история</h3><p>Вспомните человека, который отказался от выгоды ради принципа, семьи или дела — и не жалеет. Что вы о нём думаете? Это и есть ваш внутренний компас.</p></div>
+</section>
+
+<section id="facts">
+  <div class="tag">Для скептиков</div>
+  <h2>Это подтверждает наука</h2>
+  <div class="card"><div class="stat">85+ лет</div><p>Гарвардское исследование развития взрослых: главный предиктор счастья и здоровья в старости — не доход, а качество отношений.</p></div>
+  <div class="card"><div class="stat">Адаптация</div><p>Радость от покупки быстро угасает (гедонистическая адаптация), а от смысла, служения и близости держится годами.</p></div>
+</section>
+
+<section id="obit">
+  <div class="tag">Два финала</div>
+  <h2>Какой из них ваш?</h2>
+  <div class="card"><h3>Первый</h3><p>«Он достиг всего, что можно купить».</p></div>
+  <div class="card"><h3>Второй</h3><p>«Он стал тем, кем хотел быть».</p></div>
+  <p>Оба человека могли быть богаты. Разница — в том, что стояло на первом месте.</p>
+</section>
+
+<section id="tests">
+  <div class="tag">Проверка</div>
+  <h2>Приоритет виден в решениях, а не в словах</h2>
+  <div class="card"><h3>1. Деньги</h3><p>На что я трачу больше всего? Что бы изменилось, если бы смысл получал столько же?</p></div>
+  <div class="card"><h3>2. Время</h3><p>Кому и чему я отдаю лучшие часы дня? Остаётся ли там место для важного?</p></div>
+  <div class="card"><h3>3. Отказ</h3><p>От чего я готов отказаться ради того, что для меня действительно ценно?</p></div>
+</section>
+
+<footer>Запишите один шаг, который вы сделаете на этой неделе, чтобы духовное стало на первое место.<br><br><strong>bbnila.josip</strong><br><br>Создатель: Сударкин Д.Е.<br>Группа ЭМ-61<br><br>ООО «Йосыповка»</footer>
+
+<script>
+(function(){
+  var evac=[["Фотографии",1],["Документы",0],["Близкие люди",1],["Питомец",1],["Ноутбук",0],["Золото и украшения",0],["Письма и дневники",1],["Телевизор",0],["Телефон",0],["Семейная реликвия",1]];
+  var box=document.getElementById("evacChips"),cnt=document.getElementById("evacCount"),res=document.getElementById("evacRes");
+  var picked=[];
+  evac.forEach(function(it,i){
+    var b=document.createElement("button");b.className="chip";b.textContent=it[0];
+    b.onclick=function(){
+      var k=picked.indexOf(i);
+      if(k>-1){picked.splice(k,1);b.classList.remove("on")}
+      else if(picked.length<5){picked.push(i);b.classList.add("on")}
+      cnt.textContent="Выбрано: "+picked.length+" из 5";
+      if(picked.length===5){
+        var m=picked.filter(function(j){return evac[j][1]}).length;
+        res.hidden=false;
+        res.textContent=m>=3?"Вы выбрали то, что нельзя купить: память, связи, живых. Вы только что показали, что для вас важнее. Давайте поговорить об этом.":"Практичный выбор — и это нормально. Теперь спросите себя: что из оставленного вы не сможете заменить никогда? Именно это — ваше главное.";
+      } else res.hidden=true;
+    };
+    box.appendChild(b);
+  });
+
+  var left=[["Любовь близких",0],["Новый телефон",1],["Свобода",0],["Большой дом",1],["Дело жизни",0],["Дорогая машина",1],["Вера",0],["Верные друзья",0],["Отпуск мечты",1],["Смысл",0]];
+  var lb=document.getElementById("leftChips"),lr=document.getElementById("leftRes");
+  function upd(){
+    var n=lb.querySelectorAll(".gone").length;
+    lr.textContent=n===0?"Нажмите на то, что можно купить.":"Останется: "+left.filter(function(x,i){return !lb.children[i].classList.contains("gone")}).map(function(x){return x[0].toLowerCase()}).join(", ")+". Это и есть «духовное».";
+  }
+  left.forEach(function(it){
+    var b=document.createElement("button");b.className="chip";b.textContent=it[0];
+    b.onclick=function(){b.classList.toggle("gone");upd()};
+    lb.appendChild(b);
+  });
+  upd();
+})();
+</script>
+<script>
+(function(){try{
+var s=document.querySelectorAll('section:not(.hero)');
+if(!('IntersectionObserver' in window))return;
+document.documentElement.classList.add('js');
+var o=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');o.unobserve(x.target)}})},{threshold:.12});
+s.forEach(function(el){el.classList.add('rv');o.observe(el)});
+}catch(e){}})();
+</script>
+</body>
+</html>
